@@ -30,12 +30,14 @@ export function HeroSection() {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden bg-slate-950 pb-14 pt-32 md:pb-20 md:pt-40"
+      className="relative overflow-hidden bg-slate-950 pb-14 pt-32 md:pb-20 md:pt-40 lg:flex lg:min-h-screen lg:flex-col lg:justify-between lg:pb-14 lg:pt-40"
     >
       {/* Full-bleed panoramic students-on-mobile photo with sharp detail */}
       <img
         src={IMAGES.headerStudentsMobileMeet}
         alt="Students sitting together at a sunlit table learning on their mobile devices and joining a live video class"
+        loading="lazy"
+        decoding="async"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center contrast-[1.06] saturate-[1.08]"
       />
       {/* Crisp black shadow overlay keeping photo details clear and white text legible */}
@@ -44,9 +46,9 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-0 bg-black/55"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1240px] px-4 md:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-[1240px] px-4 md:px-8 lg:flex lg:flex-1 lg:flex-col lg:justify-between">
         {/* Direct white hero copy with no enclosing white card */}
-        <div className="max-w-[680px] py-4 md:py-10">
+        <div className="max-w-[680px] py-4 md:py-10 lg:my-auto lg:py-6">
           <div className="flex flex-col items-start gap-5">
             <h1
               id="hero-heading"
