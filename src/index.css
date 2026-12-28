@@ -1,0 +1,387 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Layer 1: Core Colors (Brand, Neutral, Semantic, Alpha)
+   ========================================================================== */
+:root {
+  /* Primary: TalentFlow Blue */
+  --core-primary-00: #ffffff;
+  --core-primary-50: #f4f8ff;
+  --core-primary-100: #eff6ff;
+  --core-primary-150: #dbeafe;
+  --core-primary-200: #bfdbfe;
+  --core-primary-300: #93c5fd;
+  --core-primary-350: #60a5fa;
+  --core-primary-400: #3b82f6;
+  --core-primary-450: #2f6fec;
+  --core-primary-500: #2563eb;
+  --core-primary-600: #1d4ed8;
+  --core-primary-700: #1e40af;
+  --core-primary-800: #1e3a8a;
+  --core-primary-850: #172554;
+  --core-primary-900: #101b3d;
+  --core-primary-950: #0b132b;
+  --core-primary-1000: #060a18;
+
+  /* Accent: Restrained Warm Amber (TalentFlow Kids spotlight only) */
+  --core-accent-00: #fffdf7;
+  --core-accent-50: #fffbeb;
+  --core-accent-100: #fef3c7;
+  --core-accent-200: #fde68a;
+  --core-accent-300: #fcd34d;
+  --core-accent-400: #f59e0b;
+  --core-accent-500: #b45309;
+  --core-accent-600: #92400e;
+  --core-accent-700: #78350f;
+  --core-accent-800: #5c280b;
+  --core-accent-900: #3f1b08;
+  --core-accent-950: #2b1205;
+  --core-accent-1000: #190a03;
+
+  /* Grayscale */
+  --core-gray-00: #ffffff;
+  --core-gray-50: #fafafa;
+  --core-gray-100: #f4f4f5;
+  --core-gray-150: #ececef;
+  --core-gray-200: #e4e4e7;
+  --core-gray-250: #d4d4d8;
+  --core-gray-300: #b8b8c0;
+  --core-gray-400: #9b9b9b;
+  --core-gray-450: #85858a;
+  --core-gray-500: #666666;
+  --core-gray-600: #525256;
+  --core-gray-700: #3f3f43;
+  --core-gray-750: #313131;
+  --core-gray-800: #272727;
+  --core-gray-850: #1f1f1f;
+  --core-gray-870: #181818;
+  --core-gray-900: #111111;
+  --core-gray-950: #080808;
+  --core-gray-1000: #000000;
+
+  /* Semantic */
+  --core-red-100: #fee2e2;
+  --core-red-400: #f87171;
+  --core-red-500: #dc2626;
+  --core-red-700: #b91c1c;
+  --core-red-800: #991b1b;
+
+  --core-green-100: #dcfce7;
+  --core-green-400: #4ade80;
+  --core-green-600: #15803d;
+  --core-green-700: #166534;
+
+  --core-yellow-100: #fef3c7;
+  --core-yellow-300: #fcd34d;
+  --core-yellow-500: #d97706;
+  --core-yellow-700: #b45309;
+
+  /* Spacing tokens */
+  --spacing-0: 0px;
+  --spacing-25: 2px;
+  --spacing-50: 4px;
+  --spacing-75: 8px;
+  --spacing-100: 12px;
+  --spacing-200: 16px;
+  --spacing-300: 24px;
+  --spacing-400: 32px;
+  --spacing-500: 40px;
+  --spacing-600: 48px;
+  --spacing-700: 64px;
+  --spacing-800: 80px;
+  --spacing-900: 96px;
+
+  /* Motion curve */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ========================================================================
+     Layer 2: Color System — Bright Editorial Light Canvas
+     ======================================================================== */
+  --surface-primary: var(--core-gray-00);
+  --surface-primary-subtle: var(--core-gray-50);
+  --surface-primary-hover: var(--core-gray-100);
+  --surface-secondary: var(--core-gray-100);
+  --surface-secondary-hover: var(--core-gray-150);
+  --surface-nav: rgba(255, 255, 255, 0.82);
+  --surface-drawer: rgba(250, 250, 250, 0.96);
+  --surface-info-subtle: var(--core-primary-100);
+  --surface-accent-subtle: var(--core-accent-50);
+  --surface-accent-tint: var(--core-accent-100);
+  --surface-error-subtle: var(--core-red-100);
+  --surface-success-subtle: var(--core-green-100);
+
+  --border-primary: var(--core-gray-200);
+  --border-primary-strong: var(--core-gray-250);
+  --border-secondary: var(--core-gray-150);
+  --border-action-primary: var(--core-primary-500);
+  --border-accent: var(--core-accent-200);
+  --border-error: var(--core-red-500);
+  --border-success: var(--core-green-600);
+
+  --action-primary: var(--core-primary-500);
+  --action-primary-hover: var(--core-primary-600);
+  --action-primary-click: var(--core-primary-700);
+  --action-secondary: var(--core-gray-100);
+  --action-secondary-hover: var(--core-gray-150);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
+  --text-inverted: var(--core-gray-00);
+  --text-info: var(--core-primary-500);
+  --text-accent: var(--core-accent-600);
+  --text-error: var(--core-red-700);
+  --text-success: var(--core-green-700);
+
+  --icon-default: #0f172a;
+  --icon-secondary: #475569;
+  --icon-subtle: #64748b;
+  --icon-info: var(--core-primary-500);
+  --icon-accent: var(--core-accent-500);
+  --icon-inverted: var(--core-gray-00);
+
+  /* Hero Heading Text Gradient (Light Mode) */
+  --hero-grad-start: var(--core-gray-1000);
+  --hero-grad-end: var(--core-gray-500);
+}
+
+@layer base {
+  html {
+    font-family: 'Manrope', sans-serif;
+    scroll-behavior: smooth;
+    background-color: var(--surface-primary);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--surface-primary);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  * {
+    font-style: normal;
+  }
+}
+
+.font-mono-data {
+  font-family: 'Geist Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Named Text Styles (Tailwind Type Scale Only, Zero Italics, Max Bold 700)
+   ========================================================================== */
+@utility heading-1 {
+  font-size: 3.75rem; /* 60px */
+  line-height: 1;     /* 60px */
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+@utility heading-2 {
+  font-size: 3rem;    /* 48px */
+  line-height: 1;     /* 48px */
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@utility heading-3 {
+  font-size: 2.25rem; /* 36px */
+  line-height: 2.5rem;/* 40px */
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@utility heading-4 {
+  font-size: 1.875rem; /* 30px */
+  line-height: 2.25rem;/* 36px */
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+@utility heading-5 {
+  font-size: 1.5rem;  /* 24px */
+  line-height: 2rem;  /* 32px */
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+@utility heading-6 {
+  font-size: 1.25rem; /* 20px */
+  line-height: 1.75rem;/* 28px */
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+@utility title-1 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+  text-wrap: balance;
+}
+@utility title-2 {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+@utility title-3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+}
+@utility title-4 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+@utility title-5 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+@utility body-1 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+@utility body-2 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+@utility body-3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+@utility body-4 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+@utility body-5 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+@utility body-6 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+@utility button-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+@utility button-md {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+@utility button-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+@utility button-xsm {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+
+@utility caption-1 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+@utility caption-2 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+}
+@utility caption-3 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+@utility caption-4 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+@utility caption-5 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
+}
+
+@media (max-width: 767px) {
+  .heading-1 {
+    font-size: 2.25rem; /* 36px */
+    line-height: 2.5rem;/* 40px */
+  }
+  .heading-2 {
+    font-size: 1.875rem; /* 30px */
+    line-height: 2.25rem;/* 36px */
+  }
+  .heading-3 {
+    font-size: 1.875rem; /* 30px */
+    line-height: 2.25rem;/* 36px */
+  }
+}
+
+/* Hero Heading Text Gradient (The single allowed gradient) */
+.hero-text-gradient {
+  background-image: linear-gradient(90deg, var(--hero-grad-start) 0%, var(--hero-grad-end) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Shared Interactive Focus Ring */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--border-action-primary);
+  outline-offset: 2px;
+}
+
+/* Motion Curve Utilities */
+.transition-editorial {
+  transition-timing-function: var(--ease-editorial);
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-block,
+  .mobile-nav-item,
+  .tagline-word,
+  .flip-deck-card {
+    transition-duration: 0.01ms !important;
+  }
+  .reveal-block,
+  .mobile-nav-item,
+  .tagline-word {
+    transform: none !important;
+  }
+  .tagline-word {
+    opacity: 1 !important;
+  }
+}

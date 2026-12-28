@@ -1,0 +1,6 @@
+{
+  "name": "TalentFlow",
+  "description": "Structured learning pathways, hands on projects, and mentor feedback across TalentFlow and TalentFlow Kids.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
