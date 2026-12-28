@@ -1,22 +1,33 @@
+import heroStudentsMentors from '../assets/images/hero_students_mentors_1798469961162.jpg';
+import pathwayWorkshop from '../assets/images/pathway_workshop_session_1798469962114.jpg';
+import kidsCreativeStem from '../assets/images/kids_creative_stem_1798469964034.jpg';
+import kidsReadingStudio from '../assets/images/kids_reading_studio_1798469963124.jpg';
+import mentorPortrait from '../assets/images/story_mentor_portrait_1798469962527.jpg';
+import liveMeetSessionUser from '../assets/images/live_meet_session_user_1798478289592.jpg';
+import headerStudentsMobileMeet from '../assets/images/header_students_mobile_meet_1798480912536.jpg';
+
+const publicAsset = (relativePath: string) =>
+  `${import.meta.env.BASE_URL}${relativePath.replace(/^\/+/, '')}`;
+
 export const APP_LINKS = {
   talentFlow: 'https://talent-flow-s.vercel.app/',
   talentFlowKids: 'https://talentflowkids.vercel.app/',
 } as const;
 
 export const IMAGES = {
-  heroStudentsMentors: '/src/assets/images/hero_students_mentors_1798469961162.jpg',
-  pathwayWorkshop: '/src/assets/images/pathway_workshop_session_1798469962114.jpg',
-  kidsCreativeStem: '/src/assets/images/kids_creative_stem_1798469964034.jpg',
-  kidsReadingStudio: '/src/assets/images/kids_reading_studio_1798469963124.jpg',
-  mentorPortrait: '/src/assets/images/story_mentor_portrait_1798469962527.jpg',
-  liveMeetSessionUser: '/src/assets/images/live_meet_session_user_1798478289592.jpg',
-  headerStudentsMobileMeet: '/src/assets/images/header_students_mobile_meet_1798480912536.jpg',
+  heroStudentsMentors,
+  pathwayWorkshop,
+  kidsCreativeStem,
+  kidsReadingStudio,
+  mentorPortrait,
+  liveMeetSessionUser,
+  headerStudentsMobileMeet,
 } as const;
 
 export const ILLUSTRATIONS = {
-  booksLearning: '/assets/aistudio/4807_7523a300.jpg',
-  instructorClass: '/assets/aistudio/4420721_1803dfac.jpg',
-  assignmentsChecklist: '/assets/aistudio/6206973_32856d43.jpg',
+  booksLearning: publicAsset('assets/aistudio/4807_7523a300.jpg'),
+  instructorClass: publicAsset('assets/aistudio/4420721_1803dfac.jpg'),
+  assignmentsChecklist: publicAsset('assets/aistudio/6206973_32856d43.jpg'),
 } as const;
 
 export interface PathwayStage {

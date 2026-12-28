@@ -2,6 +2,8 @@ interface BrandMarkProps {
   className?: string;
 }
 
+const BRAND_LOGO_URL = `${import.meta.env.BASE_URL}assets/aistudio/icons8-bookmark-48_6c9a3b7e.png`;
+
 export function BrandMark({ className = '' }: BrandMarkProps) {
   return (
     <span className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap ${className}`}>
@@ -10,8 +12,8 @@ export function BrandMark({ className = '' }: BrandMarkProps) {
         aria-label="TalentFlow logo"
         className="block h-6 w-6 shrink-0 bg-[var(--action-primary)]"
         style={{
-          maskImage: "url('/assets/aistudio/icons8-bookmark-48_6c9a3b7e.png')",
-          WebkitMaskImage: "url('/assets/aistudio/icons8-bookmark-48_6c9a3b7e.png')",
+          maskImage: `url('${BRAND_LOGO_URL}')`,
+          WebkitMaskImage: `url('${BRAND_LOGO_URL}')`,
           maskSize: 'contain',
           WebkitMaskSize: 'contain',
           maskRepeat: 'no-repeat',
