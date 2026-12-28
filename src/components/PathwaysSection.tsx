@@ -16,6 +16,7 @@ const BENEFIT_ICONS = [VideoCamera, UploadSimple, UsersThree, GraduationCap];
 export function PathwaysSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [comparisonIndex, setComparisonIndex] = useState(0);
+  const [mobileStageIndex, setMobileStageIndex] = useState(0);
   const [deckProgress, setDeckProgress] = useState(0);
   const [stageProgress, setStageProgress] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(() => {
@@ -505,9 +506,197 @@ export function PathwaysSection() {
             })}
           </div>
 
-          {/* Interactive Stage Explorer with scroll-driven flip transition */}
+          {/* Mobile-only arrow-navigated carousel for Walk through the TalentFlow experience */}
+          <div className="mt-8 rounded-2xl border border-[var(--border-primary)] bg-[var(--surface-primary)] p-4 md:hidden">
+            <div className="flex flex-col gap-3">
+              <div>
+                <h3 className="heading-5 text-[var(--text-primary)]">
+                  Walk through the TalentFlow experience
+                </h3>
+                <p className="caption-2 mt-1 text-[var(--text-tertiary)]">
+                  See how classes stay connected from enrollment to real skills
+                </p>
+              </div>
+
+              <div
+                role="tablist"
+                aria-label="Course stages"
+                className="grid w-full grid-cols-3 gap-1 rounded-xl border border-[var(--border-primary)] bg-[var(--surface-secondary)] p-1"
+              >
+                {PATHWAY_STAGES.map((stage, index) => {
+                  const selected = index === mobileStageIndex;
+                  return (
+                    <button
+                      key={stage.id}
+                      type="button"
+                      role="tab"
+                      id={`mobile-stage-tab-${stage.id}`}
+                      aria-selected={selected}
+                      aria-controls={`mobile-stage-panel-${stage.id}`}
+                      onClick={() => setMobileStageIndex(index)}
+                      onKeyDown={(event) => {
+                        if (event.key === 'ArrowRight') {
+                          event.preventDefault();
+                          setMobileStageIndex((index + 1) % PATHWAY_STAGES.length);
+                        } else if (event.key === 'ArrowLeft') {
+                          event.preventDefault();
+                          setMobileStageIndex(
+                            (index - 1 + PATHWAY_STAGES.length) % PATHWAY_STAGES.length
+                          );
+                        }
+                      }}
+                      className={`caption-4 focus-ring flex min-h-10 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg px-1.5 py-2 text-center transition-[background-color,color,transform] duration-300 transition-editorial active:scale-[0.98] ${
+                        selected
+                          ? 'bg-[var(--surface-primary)] text-[var(--text-primary)]'
+                          : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      }`}
+                    >
+                      <span className="font-mono-data text-[var(--text-tertiary)]">
+                        {stage.index}
+                      </span>
+                      <span className="leading-[1.2]">{stage.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="my-4 h-px w-full bg-[var(--border-secondary)]" />
+
+            <div className="overflow-hidden rounded-2xl">
+              <div
+                className="flex items-stretch transition-transform duration-500 transition-editorial"
+                style={{
+                  transform: `translateX(-${mobileStageIndex * 100}%)`,
+                }}
+              >
+                {PATHWAY_STAGES.map((stage, idx) => (
+                  <div
+                    key={stage.id}
+                    role="tabpanel"
+                    id={`mobile-stage-panel-${stage.id}`}
+                    aria-labelledby={`mobile-stage-tab-${stage.id}`}
+                    aria-hidden={mobileStageIndex !== idx}
+                    className="flex w-full shrink-0 flex-col justify-between gap-4 rounded-2xl border border-[var(--border-secondary)] bg-[var(--surface-primary)] p-3.5"
+                  >
+                    <div className="flex flex-col gap-3">
+                      <div className="grid grid-cols-2 gap-2.5">
+                        <div className="rounded-xl border border-[var(--border-secondary)] bg-[var(--surface-primary-subtle)] p-2.5">
+                          <span className="caption-5 block text-[var(--text-tertiary)]">
+                            Key capability
+                          </span>
+                          <span className="font-mono-data caption-4 mt-0.5 block text-[var(--text-primary)]">
+                            {stage.pace}
+                          </span>
+                        </div>
+                        <div className="rounded-xl border border-[var(--border-secondary)] bg-[var(--surface-primary-subtle)] p-2.5">
+                          <span className="caption-5 block text-[var(--text-tertiary)]">
+                            What you gain
+                          </span>
+                          <span className="caption-4 mt-0.5 block text-[var(--text-primary)]">
+                            {stage.outcome}
+                          </span>
+                        </div>
+                      </div>
+
+                      <h4 className="heading-5 text-[var(--text-primary)]">
+                        {stage.title}
+                      </h4>
+
+                      <p className="body-6 text-[var(--text-secondary)]">
+                        {stage.summary}
+                      </p>
+
+                      <ul className="mt-0.5 grid grid-cols-2 gap-2">
+                        {stage.milestones.map((milestone, mIdx) => (
+                          <li
+                            key={milestone}
+                            className={`caption-4 flex items-start gap-2 rounded-xl border border-[var(--border-secondary)] bg-[var(--surface-primary-subtle)] px-2.5 py-2 text-[var(--text-primary)] ${
+                              mIdx === stage.milestones.length - 1
+                                ? 'col-span-2'
+                                : 'col-span-1'
+                            }`}
+                          >
+                            <Check
+                              size={15}
+                              weight="regular"
+                              aria-hidden="true"
+                              className="mt-0.5 shrink-0 text-[var(--icon-info)]"
+                            />
+                            <span>{milestone}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <figure className="flex flex-col justify-between rounded-xl border border-[var(--border-secondary)] bg-[var(--surface-primary-subtle)] p-1.5">
+                      <SafePhoto
+                        src={stage.image}
+                        alt={stage.imageAlt}
+                        aspectClass="aspect-[16/9]"
+                        className="rounded-lg"
+                        fallbackLabel={stage.title}
+                      />
+                      <figcaption className="caption-5 px-1.5 pb-0.5 pt-1.5 text-[var(--text-tertiary)]">
+                        {stage.imageCaption}
+                      </figcaption>
+                    </figure>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-3 flex items-center justify-between gap-4 rounded-xl border border-[var(--border-primary)] bg-[var(--surface-primary)] px-4 py-2.5">
+              <div className="flex items-center gap-3">
+                <span className="font-mono-data caption-4 text-[var(--text-secondary)]">
+                  0{mobileStageIndex + 1} / 0{PATHWAY_STAGES.length}
+                </span>
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  {PATHWAY_STAGES.map((stage, dotIdx) => (
+                    <span
+                      key={stage.id}
+                      className={`h-1.5 rounded-full transition-all duration-300 transition-editorial ${
+                        mobileStageIndex === dotIdx
+                          ? 'w-5 bg-[var(--action-primary)]'
+                          : 'w-1.5 bg-[var(--border-primary-strong)]'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setMobileStageIndex((prev) => Math.max(0, prev - 1))
+                  }
+                  disabled={mobileStageIndex === 0}
+                  aria-label="Previous experience stage"
+                  className="focus-ring flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-primary)] bg-[var(--surface-primary)] text-[var(--text-primary)] transition-[background-color,opacity,transform] duration-300 transition-editorial hover:bg-[var(--surface-primary-hover)] active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ArrowLeft size={18} weight="regular" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setMobileStageIndex((prev) =>
+                      Math.min(PATHWAY_STAGES.length - 1, prev + 1)
+                    )
+                  }
+                  disabled={mobileStageIndex === PATHWAY_STAGES.length - 1}
+                  aria-label="Next experience stage"
+                  className="focus-ring flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--action-primary)] text-white transition-[background-color,opacity,transform] duration-300 transition-editorial hover:bg-[var(--action-primary-hover)] active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ArrowRight size={18} weight="regular" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Interactive Stage Explorer with scroll-driven flip transition (tablet & desktop) */}
           {reducedMotion ? (
-            <div className="mt-8 rounded-2xl border border-[var(--border-primary)] bg-[var(--surface-primary)] p-4 md:p-6">
+            <div className="mt-8 hidden rounded-2xl border border-[var(--border-primary)] bg-[var(--surface-primary)] p-4 md:block md:p-6">
               <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div>
                   <h3 className="heading-5 text-[var(--text-primary)]">
@@ -625,8 +814,8 @@ export function PathwaysSection() {
               </div>
             </div>
           ) : (
-            <div ref={stageRunwayRef} className="relative mt-8 h-[240vh] md:h-[230vh]">
-              <div ref={stageStickyRef} className="sticky top-20 md:top-24">
+            <div ref={stageRunwayRef} className="relative mt-8 hidden h-[230vh] md:block">
+              <div ref={stageStickyRef} className="sticky top-24">
                 <div className="rounded-2xl border border-[var(--border-primary)] bg-[var(--surface-primary)] p-4 md:p-6">
                   <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-4">
                     <div>
