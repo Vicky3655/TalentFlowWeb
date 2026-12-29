@@ -1,6 +1,22 @@
+import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react';
 import { APP_LINKS, IMAGES } from '../data/content';
 import { GoogleMeetMark } from './BrandMark';
+
+const HERO_SLIDES = [
+  {
+    src: IMAGES.headerStudentsMobileMeet,
+    alt: 'Students sitting together at a sunlit library table checking their mobile devices beside a live video class laptop',
+  },
+  {
+    src: IMAGES.headerStudentsMobileMeetTwo,
+    alt: 'University students gathered around a bright campus lounge table joining a live video class on both laptop and smartphone',
+  },
+  {
+    src: IMAGES.headerStudentsMobileMeetThree,
+    alt: 'College students collaborating outdoors on wooden courtyard benches with smartphones, a tablet, and a live video class laptop',
+  },
+];
 
 const HERO_OVERVIEW_GRID = [
   {
@@ -26,20 +42,47 @@ const HERO_OVERVIEW_GRID = [
 ];
 
 export function HeroSection() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    const interval = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5000);
+
+    return () => window.clearInterval(interval);
+  }, []);
+
   return (
     <section
       id="top"
       aria-labelledby="hero-heading"
       className="relative overflow-hidden bg-slate-950 pb-14 pt-32 md:pb-20 md:pt-40 lg:flex lg:min-h-screen lg:flex-col lg:justify-between lg:pb-14 lg:pt-40"
     >
-      {/* Full-bleed panoramic students-on-mobile photo with sharp detail */}
-      <img
-        src={IMAGES.headerStudentsMobileMeet}
-        alt="Students sitting together at a sunlit table learning on their mobile devices and joining a live video class"
-        loading="lazy"
-        decoding="async"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center contrast-[1.06] saturate-[1.08]"
-      />
+      {/* Rotating full-bleed photos from the same sunlit library session */}
+      {HERO_SLIDES.map((slide, index) => {
+        const isActive = index === activeSlide;
+        return (
+          <img
+            key={slide.src}
+            src={slide.src}
+            alt={isActive ? slide.alt : ''}
+            aria-hidden={!isActive}
+            loading="lazy"
+            decoding="async"
+            className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center contrast-[1.06] saturate-[1.08] transition-opacity duration-1000 ease-out ${
+              isActive ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        );
+      })}
       {/* Crisp black shadow overlay keeping photo details clear and white text legible */}
       <div
         aria-hidden="true"

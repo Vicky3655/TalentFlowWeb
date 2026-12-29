@@ -5,6 +5,8 @@ import kidsReadingStudio from '../assets/images/kids_reading_studio_179846996312
 import mentorPortrait from '../assets/images/story_mentor_portrait_1798469962527.jpg';
 import liveMeetSessionUser from '../assets/images/live_meet_session_user_1798478289592.jpg';
 import headerStudentsMobileMeet from '../assets/images/header_students_mobile_meet_1798480912536.jpg';
+import headerStudentsMobileMeetTwo from '../assets/images/hero_students_cafe_meet_1798551454921.jpg';
+import headerStudentsMobileMeetThree from '../assets/images/hero_students_outdoor_courtyard_1798551454086.jpg';
 
 const publicAsset = (relativePath: string) =>
   `${import.meta.env.BASE_URL}${relativePath.replace(/^\/+/, '')}`;
@@ -22,6 +24,8 @@ export const IMAGES = {
   mentorPortrait,
   liveMeetSessionUser,
   headerStudentsMobileMeet,
+  headerStudentsMobileMeetTwo,
+  headerStudentsMobileMeetThree,
 } as const;
 
 export const ILLUSTRATIONS = {
