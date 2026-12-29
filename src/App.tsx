@@ -30,6 +30,11 @@ export default function App() {
     return !VALID_HASHES.has(window.location.hash);
   });
 
+  // Enforce concise browser tab title on mount
+  useEffect(() => {
+    document.title = 'TalentFlow';
+  }, []);
+
   // Listen for unknown hash routes to render the branded 404 screen
   useEffect(() => {
     const onHashChange = () => {

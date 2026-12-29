@@ -10,11 +10,7 @@ const HERO_SLIDES = [
   },
   {
     src: IMAGES.headerStudentsMobileMeetTwo,
-    alt: 'University students gathered around a bright campus lounge table joining a live video class on both laptop and smartphone',
-  },
-  {
-    src: IMAGES.headerStudentsMobileMeetThree,
-    alt: 'College students collaborating outdoors on wooden courtyard benches with smartphones, a tablet, and a live video class laptop',
+    alt: 'Students gathered around a sunlit library oak table reading textbooks, highlighting pages, and writing notes together',
   },
 ];
 
